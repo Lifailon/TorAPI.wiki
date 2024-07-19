@@ -1,5 +1,3 @@
-## 📚 API Documentation
-
 - [Endpoint format](#endpoint-format)
 - [Methods](#methods)
 - [Parameters](#parameters)
