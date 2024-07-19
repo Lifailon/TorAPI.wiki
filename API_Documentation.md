@@ -1,3 +1,5 @@
+## 📚 API Documentation
+
 - [Endpoint format](#endpoint-format)
 - [Methods](#methods)
 - [Parameters](#parameters)
@@ -8,7 +10,6 @@
   - [RuTor](#rutor)
   - [NoNameClub](#nonameclub)
 - [Save torrent file](#-save-torrent-file)
-
 
 ### Endpoint format
 
