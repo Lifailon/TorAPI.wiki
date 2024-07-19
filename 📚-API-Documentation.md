@@ -1,5 +1,6 @@
+# 📚 API Documentation
+
 - [Endpoint format](#endpoint-format)
-- [Methods](#methods)
 - [Parameters](#parameters)
 - [Requests and responses](#requests-and-responses)
   - [All](#all)
@@ -7,7 +8,9 @@
   - [Kinozal](#kinozal)
   - [RuTor](#rutor)
   - [NoNameClub](#nonameclub)
+  - [FastsTorrent](#faststorrent)
 - [Save torrent file](#-save-torrent-file)
+
 
 ### Endpoint format
 
@@ -15,11 +18,7 @@
 /api/<PROVIDER/ALL>/<TITLE/ID>/<PAGE>/<YEAR>
 ```
 
-### Methods
-
-```js
-GET
-```
+**Method** only: `GET`
 
 ### Parameters
 
@@ -37,7 +36,7 @@ GET
 
 #### All
 
-▶️ `curl -s http://192.168.3.100:8443/api/all/Bo+Path+of+the+Teal+Lotus`
+▶️ `curl -s http://127.0.0.1:8443/api/all/Bo+Path+of+the+Teal+Lotus`
 
 ```json
 {
@@ -71,65 +70,67 @@ GET
 
 #### RuTracker
 
+- Search by title:
+
 ▶️ `curl -s http://127.0.0.1:8443/api/rutracker/the+rookie+2024`
 
 ```json
 [
+  {
+    "Name": "Новичок / Новобранец / The Rookie / Сезон: 6 / Серии: 1-10 из 10 (Билл Роу, Майкл Гои) [2024, США, драма, комедия, криминал, WEB-DL 1080p] 3 x MVO (LostFilm, TVShows, HDrezka) + Original + Sub (Rus, Eng)",
+    "Id": "6489949",
+    "Url": "https://rutracker.net/forum/viewtopic.php?t=6489949",
+    "Torrent": "https://rutracker.net/forum/dl.php?t=6489949",
+    "Size": "32.79 GB",
+    "Download_Count": "741",
+    "Checked": "True",
+    "Type": "Сериалы США и Канады (HD Video)",
+    "Type_Link": "https://rutracker.net/forum/tracker.php?f=266",
+    "Seeds": "13",
+    "Peers": "5",
+    "Date": "26.06.2024"
+  },
+  {
+    "Name": "Новичок / Новобранец / The Rookie / Сезон: 6 / Серии: 1-10 из 10 (Билл Роу) [2024, США, драма, комедия, криминал, WEB-DL 720p] MVO (LostFilm) + MVO (TVShows) + MVO (HDrezka) + Original + Sub (Rus, Eng)",
+    "Id": "6498673",
+    "Url": "https://rutracker.net/forum/viewtopic.php?t=6498673",
+    "Torrent": "https://rutracker.net/forum/dl.php?t=6498673",
+    "Size": "18.33 GB",
+    "Download_Count": "1510",
+    "Checked": "True",
+    "Type": "Сериалы США и Канады (HD Video)",
+    "Type_Link": "https://rutracker.net/forum/tracker.php?f=266",
+    "Seeds": "17",
+    "Peers": "3",
+    "Date": "25.05.2024"
+  },
+  {
+    "Name": "Новичок / Новобранец / The Rookie / Сезон: 6 / Серии: 1-10 из 10 (Билл Роу, Майкл Гои) [2024, США, боевик, драма, криминал, WEB-DLRip] MVO (LostFilm) + Original",
+    "Id": "6489937",
+    "Url": "https://rutracker.net/forum/viewtopic.php?t=6489937",
+    "Torrent": "https://rutracker.net/forum/dl.php?t=6489937",
+    "Size": "5.95 GB",
+    "Download_Count": "3431",
+    "Checked": "True",
+    "Type": "Сериалы США и Канады",
+    "Type_Link": "https://rutracker.net/forum/tracker.php?f=235",
+    "Seeds": "29",
+    "Peers": "21",
+    "Date": "24.05.2024"
+  },
   {
     "Name": "(Soundtrack, Rock) Новичок / Новобранец / The Rookie (Daddy Cop (From The TV Show \"The Rookie\")) (by Zander Hawley) - 2024 (2018), MP3 (tracks), 320 kbps",
     "Id": "6499482",
     "Url": "https://rutracker.net/forum/viewtopic.php?t=6499482",
     "Torrent": "https://rutracker.net/forum/dl.php?t=6499482",
     "Size": "5.3 MB",
-    "Downloads": "21",
+    "Download_Count": "50",
     "Checked": "True",
     "Type": "Саундтреки к сериалам (lossy)",
     "Type_Link": "https://rutracker.net/forum/tracker.php?f=1499",
-    "Seed": "1",
-    "Peer": "1",
+    "Seeds": "2",
+    "Peers": "0",
     "Date": "14.03.2024"
-  },
-  {
-    "Name": "Новичок / Новобранец / The Rookie / Сезон: 6 / Серии: 1-3 из 13 (Билл Роу) [2024, США, драма, комедия, криминал, WEB-DL 720p] MVO (LostFilm) + MVO (TVShows) + MVO (HDrezka) + Original + Sub (Rus, Eng)",
-    "Id": "6498673",
-    "Url": "https://rutracker.net/forum/viewtopic.php?t=6498673",
-    "Torrent": "https://rutracker.net/forum/dl.php?t=6498673",
-    "Size": "5.75 GB",
-    "Downloads": "435",
-    "Checked": "False",
-    "Type": "Новинки и сериалы в стадии показа (HD Video)",
-    "Type_Link": "https://rutracker.net/forum/tracker.php?f=1803",
-    "Seed": "31",
-    "Peer": "6",
-    "Date": "11.03.2024"
-  },
-  {
-    "Name": "Новичок / Новобранец / The Rookie / Сезон: 6 / Серии: 1-3 из 13 (Билл Роу, Майкл Гои) [2024, США, драма, комедия, криминал, WEB-DL 1080p] 3 x MVO (LostFilm, TVShows, HDrezka) + Original + Sub (Rus, Eng)",
-    "Id": "6489949",
-    "Url": "https://rutracker.net/forum/viewtopic.php?t=6489949",
-    "Torrent": "https://rutracker.net/forum/dl.php?t=6489949",
-    "Size": "9.92 GB",
-    "Downloads": "1843",
-    "Checked": "True",
-    "Type": "Новинки и сериалы в стадии показа (HD Video)",
-    "Type_Link": "https://rutracker.net/forum/tracker.php?f=1803",
-    "Seed": "152",
-    "Peer": "81",
-    "Date": "9.03.2024"
-  },
-  {
-    "Name": "Новичок / The Rookie / Сезон: 6 / Серии: 1-3 из 10 (Билл Роу, Майкл Гои) [2024, США, боевик, драма, криминал, WEB-DLRip] MVO (LostFilm) + Original",
-    "Id": "6489937",
-    "Url": "https://rutracker.net/forum/viewtopic.php?t=6489937",
-    "Torrent": "https://rutracker.net/forum/dl.php?t=6489937",
-    "Size": "1.78 GB",
-    "Downloads": "1265",
-    "Checked": "True",
-    "Type": "Новинки и сериалы в стадии показа",
-    "Type_Link": "https://rutracker.net/forum/tracker.php?f=842",
-    "Seed": "79",
-    "Peer": "52",
-    "Date": "8.03.2024"
   }
 ]
 ```
@@ -139,9 +140,11 @@ GET
 ▶️ `curl -s http://127.0.0.1:8443/api/rutracker/6489937`
 
 ```json
-{
-  "Name": "Новичок / Новобранец / The Rookie / Сезон: 6 / Серии: 1-6 из 10 (Билл Роу, Майкл Гои) [2024, США, боевик, драма, криминал, WEB-DLRip] MVO (LostFilm) + Original",
-  "Hash": "E5B7183C1E987471F31186D3ADDA6E77176804D1",
+ {
+  "Name": "Новичок / Новобранец / The Rookie / Сезон: 6 / Серии: 1-10 из 10 (Билл Роу, Майкл Гои) [2024, США, боевик, драма, криминал, WEB-DLRip] MVO (LostFilm) + Original",
+  "Url": "https://rutracker.org/forum/viewtopic.php?t=6489937",
+  "Hash": "3348D0A58DD8F5B251C7A361C9D235549260BA60",
+  "Magnet": "magnet:?xt=urn:btih:3348D0A58DD8F5B251C7A361C9D235549260BA60&tr=http%3A%2F%2Fretracker.local%2Fannounce&tr=http%3A%2F%2Fbt.t-ru.org%2Fann&tr=http%3A%2F%2Fbt2.t-ru.org%2Fann&tr=http%3A%2F%2Fbt3.t-ru.org%2Fann&tr=http%3A%2F%2Fbt4.t-ru.org%2Fann",
   "Torrent": "https://rutracker.org/forum/dl.php?t=6489937",
   "IMDb_link": "https://www.imdb.com/title/tt7587890/",
   "Kinopoisk_link": "https://www.kinopoisk.ru/series/1142153/",
@@ -181,6 +184,22 @@ GET
     {
       "name": "The.Rookie.S06E06.WEB-DLRip.RGzsRutracker.avi",
       "size": "614.89 MB"
+    },
+    {
+      "name": "The.Rookie.S06E07.WEB-DLRip.RGzsRutracker.avi",
+      "size": "607.10 MB"
+    },
+    {
+      "name": "The.Rookie.S06E08.WEB-DLRip.RGzsRutracker.avi",
+      "size": "610.67 MB"
+    },
+    {
+      "name": "The.Rookie.S06E09.WEB-DLRip.RGzsRutracker.avi",
+      "size": "614.24 MB"
+    },
+    {
+      "name": "The.Rookie.S06E10.WEB-DLRip.RGzsRutracker.avi",
+      "size": "611.32 MB"
     }
   ]
 }
@@ -195,7 +214,7 @@ GET
 ```json
 [
   {
-    "Name": "Новичок (Новобранец) (6 сезон: 1-6 серии из 13)",
+    "Name": "Новичок (Новобранец) (6 сезон: 1-10 серии из 10)",
     "Id": "2023066",
     "OriginalName": "The Rookie",
     "Year": "2024",
@@ -203,44 +222,29 @@ GET
     "Format": "WEB-DL (1080p)",
     "Url": "https://kinozal.tv/details.php?id=2023066",
     "Torrent": "https://dl.kinozal.tv/download.php?id=2023066",
-    "Size": "19.63 ГБ",
-    "Comments": "23",
-    "Seeds": "32",
-    "Peers": "18",
-    "Date": "12.04.2024 23:43"
+    "Size": "32.79 ГБ",
+    "Comments": "34",
+    "Seeds": "10",
+    "Peers": "2",
+    "Date": "26.06.2024 01:17"
   },
   {
-    "Name": "Новичок (Новобранец) (6 сезон: 1-6 серии из 10)",
-    "Id": "2022944",
-    "OriginalName": "The Rookie",
-    "Year": "2024",
-    "Language": "ПМ (LostFilm)",
-    "Format": "WEB-DLRip",
-    "Url": "https://kinozal.tv/details.php?id=2022944",
-    "Torrent": "https://dl.kinozal.tv/download.php?id=2022944",
-    "Size": "3.57 ГБ",
-    "Comments": "12",
-    "Seeds": "41",
-    "Peers": "28",
-    "Date": "12.04.2024 08:31"
-  },
-  {
-    "Name": "Новичок (Новобранец) (1-6 сезоны: 1-104 серии из 120)",
-    "Id": "1656552",
+    "Name": "Новичок (Новобранец) (1-6 сезоны: 1-108 серии из 108)",
+    "Id": "2042752",
     "OriginalName": "The Rookie",
     "Year": "2018-2024",
     "Language": "ПМ (LostFilm)",
-    "Format": "WEB-DLRip (1080p)",
-    "Url": "https://kinozal.tv/details.php?id=1656552",
-    "Torrent": "https://dl.kinozal.tv/download.php?id=1656552",
-    "Size": "240.24 ГБ",
-    "Comments": "133",
-    "Seeds": "6",
-    "Peers": "16",
-    "Date": "12.04.2024 01:09"
+    "Format": "WEB-DLRip (720p)",
+    "Url": "https://kinozal.tv/details.php?id=2042752",
+    "Torrent": "https://dl.kinozal.tv/download.php?id=2042752",
+    "Size": "153.07 ГБ",
+    "Comments": "1",
+    "Seeds": "2",
+    "Peers": "4",
+    "Date": "25.06.2024 09:30"
   },
   {
-    "Name": "Новичок (Новобранец) (6 сезон: 1-4 серии из 13)",
+    "Name": "Новичок (Новобранец) (6 сезон: 1-10 серии из 10)",
     "Id": "2026484",
     "OriginalName": "The Rookie",
     "Year": "2024",
@@ -248,11 +252,41 @@ GET
     "Format": "WEB-DL (720p)",
     "Url": "https://kinozal.tv/details.php?id=2026484",
     "Torrent": "https://dl.kinozal.tv/download.php?id=2026484",
-    "Size": "7.65 ГБ",
-    "Comments": "1",
-    "Seeds": "0",
-    "Peers": "1",
-    "Date": "30.03.2024 15:27"
+    "Size": "18.33 ГБ",
+    "Comments": "4",
+    "Seeds": "14",
+    "Peers": "2",
+    "Date": "25.05.2024 11:02"
+  },
+  {
+    "Name": "Новичок (Новобранец) (6 сезон: 1-10 серии из 10)",
+    "Id": "2022944",
+    "OriginalName": "The Rookie",
+    "Year": "2024",
+    "Language": "ПМ (LostFilm)",
+    "Format": "WEB-DLRip",
+    "Url": "https://kinozal.tv/details.php?id=2022944",
+    "Torrent": "https://dl.kinozal.tv/download.php?id=2022944",
+    "Size": "5.95 ГБ",
+    "Comments": "22",
+    "Seeds": "41",
+    "Peers": "11",
+    "Date": "24.05.2024 14:31"
+  },
+  {
+    "Name": "Новичок (Новобранец) (1-6 сезоны: 1-108 серии из 108)",
+    "Id": "1656552",
+    "OriginalName": "The Rookie",
+    "Year": "2018-2024",
+    "Language": "ПМ (LostFilm)",
+    "Format": "WEB-DLRip (1080p)",
+    "Url": "https://kinozal.tv/details.php?id=1656552",
+    "Torrent": "https://dl.kinozal.tv/download.php?id=1656552",
+    "Size": "249.58 ГБ",
+    "Comments": "148",
+    "Seeds": "8",
+    "Peers": "11",
+    "Date": "24.05.2024 10:58"
   }
 ]
 ```
@@ -266,9 +300,11 @@ GET
   {
     "Original": "The Rookie",
     "Title": "Новичок (Новобранец)",
-    "Hash": "E5B7183C1E987471F31186D3ADDA6E77176804D1",
-    "IMDb_link": "https://www.imdb.com/title/tt7587890/",
-    "Kinopoisk_link": "https://www.kinopoisk.ru/film/1142153",
+    "Url": "https://kinozal.tv/details.php?id=2022944",
+    "Hash": "3348D0A58DD8F5B251C7A361C9D235549260BA60",
+    "Magnet": "magnet:?xt=urn:btih:3348D0A58DD8F5B251C7A361C9D235549260BA60&tr=http%3A%2F%2Fretracker.local%2Fannounce&tr=http%3A%2F%2Ftr0.torrent4me.com%2Fann%3Fuk%3DkCm7WcIM00&tr=http%3A%2F%2Ftr1.torrent4me.com%2Fann%3Fuk%3DkCm7WcIM00&tr=http%3A%2F%2Ftr2.torrent4me.com%2Fann%3Fuk%3DkCm7WcIM00&tr=http%3A%2F%2Ftr3.torrent4me.com%2Fann%3Fuk%3DkCm7WcIM00&tr=http%3A%2F%2Ftr4.torrent4me.com%2Fann%3Fuk%3DkCm7WcIM00&tr=http%3A%2F%2Ftr5.torrent4me.com%2Fann%3Fuk%3DkCm7WcIM00&tr=http%3A%2F%2Ftr0.tor4me.info%2Fann%3Fuk%3DkCm7WcIM00&tr=http%3A%2F%2Ftr1.tor4me.info%2Fann%3Fuk%3DkCm7WcIM00&tr=http%3A%2F%2Ftr2.tor4me.info%2Fann%3Fuk%3DkCm7WcIM00&tr=http%3A%2F%2Ftr3.tor4me.info%2Fann%3Fuk%3DkCm7WcIM00&tr=http%3A%2F%2Ftr4.tor4me.info%2Fann%3Fuk%3DkCm7WcIM00&tr=http%3A%2F%2Ftr5.tor4me.info%2Fann%3Fuk%3DkCm7WcIM00&tr=http%3A%2F%2Ftr0.tor2me.info%2Fann%3Fuk%3DkCm7WcIM00&tr=http%3A%2F%2Ftr1.tor2me.info%2Fann%3Fuk%3DkCm7WcIM00&tr=http%3A%2F%2Ftr2.tor2me.info%2Fann%3Fuk%3DkCm7WcIM00&tr=http%3A%2F%2Ftr3.tor2me.info%2Fann%3Fuk%3DkCm7WcIM00&tr=http%3A%2F%2Ftr4.tor2me.info%2Fann%3Fuk%3DkCm7WcIM00&tr=http%3A%2F%2Ftr5.tor2me.info%2Fann%3Fuk%3DkCm7WcIM00",
+    "IMDb": "https://www.imdb.com/title/tt7587890/",
+    "Kinopoisk": "https://www.kinopoisk.ru/film/1142153",
     "IMDB_id": "7587890",
     "Kinopoisk_id": "1142153",
     "Year": "2024",
@@ -280,12 +316,20 @@ GET
     "Quality": "WEB-DLRip",
     "Video": "XviD, ~ 1600 Кбит/с, 720x400",
     "Audio": "Русский, английский (АС3, 2 ch, 192 Кбит/с)",
-    "Size": "3.57 ГБ",
-    "Duration": "6 x ~ 00:44:00",
+    "Size": "5.95 ГБ",
+    "Duration": "10 x ~ 00:44:00",
     "Transcript": "Профессиональный многоголосый",
     "Seeds": "41",
-    "Peers": "28",
-    "Downloaded": "1001",
+    "Peers": "11",
+    "Download_Count": "2015",
+    "Files_Count": "10",
+    "Comments": "22",
+    "IMDb_Rating": "8.0",
+    "Kinopoisk_Rating": "8.4",
+    "Kinozal_Rating": "8.9",
+    "Votes": "35",
+    "Added_Date": "23 февраля 2024 в 00:46",
+    "Update_Date": "24 мая 2024 в 14:31",
     "Files": [
       {
         "name": "The.Rookie.S06E01.WEB-DLRip.RGzsRutracker.avi",
@@ -310,15 +354,24 @@ GET
       {
         "name": "The.Rookie.S06E06.WEB-DLRip.RGzsRutracker.avi",
         "size": "615 МБ"
+      },
+      {
+        "name": "The.Rookie.S06E07.WEB-DLRip.RGzsRutracker.avi",
+        "size": "607 МБ"
+      },
+      {
+        "name": "The.Rookie.S06E08.WEB-DLRip.RGzsRutracker.avi",
+        "size": "611 МБ"
+      },
+      {
+        "name": "The.Rookie.S06E09.WEB-DLRip.RGzsRutracker.avi",
+        "size": "614 МБ"
+      },
+      {
+        "name": "The.Rookie.S06E10.WEB-DLRip.RGzsRutracker.avi",
+        "size": "611 МБ"
       }
-    ],
-    "Comments": "12",
-    "IMDb": "8.0",
-    "Kinopoisk": "8.4",
-    "Kinozal": "9.3",
-    "Votes": "18",
-    "Added": "23 февраля 2024 в 00:46",
-    "Update": "12 апреля 2024 в 08:31"
+    ]
   }
 ]
 ```
@@ -330,30 +383,66 @@ GET
 ▶️ `curl -s http://127.0.0.1:8443/api/rutor/the+rookie+2024`
 
 ```json
-[
+.[
   {
-    "Name": "Новичок / Новобранец / The Rookie [06x01-06 из 22] (2024) WEBRip от Kerob | L2",
-    "Id": "970650",
-    "Url": "https://rutor.info/torrent/970650/novichok_novobranec_the-rookie-06x01-06-iz-22-2024-webrip-ot-kerob-l2",
-    "Torrent": "https://d.rutor.info/download/970650",
-    "Hash": "f3377c04134adeac02c4e191e0e6317436afddda",
-    "Size": "3.39 GB",
-    "Comments": "5",
-    "Seed": "7",
-    "Peer": "9",
-    "Date": "10.04.2024"
+    "Name": "Новичок / Новобранец / The Rookie [S06] (2024) WEB-DL 720p | LostFilm, TVShows, HDrezka Studio",
+    "Id": "986185",
+    "Url": "https://rutor.info/torrent/986185/novichok_novobranec_the-rookie-s06-2024-web-dl-720p-lostfilm-tvshows-hdrezka-studio",
+    "Torrent": "https://d.rutor.info/download/986185",
+    "Hash": "6c3fa72ddc8f39afc7743f147e8ca3ee66ee99df",
+    "Size": "18.33 GB",
+    "Comments": "0",
+    "Seeds": "5",
+    "Peers": "6",
+    "Date": "25.05.2024"
   },
   {
-    "Name": "Новичок / Новобранец / The Rookie [06x01-06 из 22] (2024) WEBRip 720p от Kerob | L2",
-    "Id": "970647",
-    "Url": "https://rutor.info/torrent/970647/novichok_novobranec_the-rookie-06x01-06-iz-22-2024-webrip-720p-ot-kerob-l2",
-    "Torrent": "https://d.rutor.info/download/970647",
-    "Hash": "4b6ec5d821d844831ae30e9c851cbf72a9528c85",
-    "Size": "7.18 GB",
+    "Name": "Новичок / Новобранец / The Rookie [S06] (2024) WEB-DLRip | LostFilm",
+    "Id": "986139",
+    "Url": "https://rutor.info/torrent/986139/novichok_novobranec_the-rookie-s06-2024-web-dlrip-lostfilm",
+    "Torrent": "https://d.rutor.info/download/986139",
+    "Hash": "3348d0a58dd8f5b251c7a361c9d235549260ba60",
+    "Size": "5.95 GB",
     "Comments": "0",
-    "Seed": "8",
-    "Peer": "5",
-    "Date": "10.04.2024"
+    "Seeds": "35",
+    "Peers": "18",
+    "Date": "25.05.2024"
+  },
+  {
+    "Name": "Новичок / Новобранец / The Rookie [S06] (2024) WEB-DL 1080p | LostFilm, TVShows, HDrezka Studio",
+    "Id": "986138",
+    "Url": "https://rutor.info/torrent/986138/novichok_novobranec_the-rookie-s06-2024-web-dl-1080p-lostfilm-tvshows-hdrezka-studio",
+    "Torrent": "https://d.rutor.info/download/986138",
+    "Hash": "2fdb28133eee0e3842ed855a08c07f35e482eedc",
+    "Size": "32.79 GB",
+    "Comments": "0",
+    "Seeds": "13",
+    "Peers": "7",
+    "Date": "25.05.2024"
+  },
+  {
+    "Name": "Новичок / Новобранец / The Rookie [S06] (2024) WEBRip от Kerob | L2",
+    "Id": "970650",
+    "Url": "https://rutor.info/torrent/970650/novichok_novobranec_the-rookie-s06-2024-webrip-ot-kerob-l2",
+    "Torrent": "https://d.rutor.info/download/970650",
+    "Hash": "b7a46e99dd9164787baf77d4f98d84ceb5301ac0",
+    "Size": "5.92 GB",
+    "Comments": "7",
+    "Seeds": "2",
+    "Peers": "5",
+    "Date": "22.05.2024"
+  },
+  {
+    "Name": "Новичок / Новобранец / The Rookie [S06] (2024) WEBRip 720p от Kerob | L2",
+    "Id": "970647",
+    "Url": "https://rutor.info/torrent/970647/novichok_novobranec_the-rookie-s06-2024-webrip-720p-ot-kerob-l2",
+    "Torrent": "https://d.rutor.info/download/970647",
+    "Hash": "99bb9749164676d36d17b2b72497d6f02bf88c50",
+    "Size": "12.18 GB",
+    "Comments": "0",
+    "Seeds": "1",
+    "Peers": "4",
+    "Date": "22.05.2024"
   }
 ]
 ```
@@ -364,20 +453,22 @@ GET
 
 ```json
 {
-  "Name": "Новичок / Новобранец / The Rookie [06x01-06 из 22] (2024) WEBRip от Kerob | L2",
-  "Hash": "f3377c04134adeac02c4e191e0e6317436afddda",
+  "Name": "Новичок / Новобранец / The Rookie [S06] (2024) WEBRip от Kerob | L2",
+  "Url": "https://rutor.info/torrent/970650",
+  "Hash": "b7a46e99dd9164787baf77d4f98d84ceb5301ac0",
+  "Magnet": "magnet:?xt=urn:btih:b7a46e99dd9164787baf77d4f98d84ceb5301ac0&tr=http%3A%2F%2Fretracker.local%2Fannounce&tr=udp%3A%2F%2Fopentor.net%3A6969&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&tr=http%3A%2F%2Ftracker.grepler.com%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.dler.com%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.bitsearch.to%3A1337%2Fannounce&tr=http%3A%2F%2Fh1.trakx.nibba.trade%3A80%2Fannounce&tr=http%3A%2F%2Fh2.trakx.nibba.trade%3A80%2Fannounce&tr=http%3A%2F%2Fh3.trakx.nibba.trade%3A80%2Fannounce&tr=http%3A%2F%2Fh4.trakx.nibba.trade%3A80%2Fannounce&tr=http%3A%2F%2Fh5.trakx.nibba.trade%3A80%2Fannounce",
   "Torrent": "https://d.rutor.info/download/970650",
   "IMDb_link": "http://www.imdb.com/title/tt7587890/",
   "Kinopoisk_link": "http://www.kinopoisk.ru/film/1142153/",
   "IMDb_id": "7587890",
   "Kinopoisk_id": "1142153",
-  "Rating": "10 из 10 (1 голосов, самая низкая оценка - 10, самая высокая - 10)",
+  "Rating": "10 из 10 (2 голосов, самая низкая оценка - 10, самая высокая - 10)",
   "Category": "Зарубежные сериалы",
-  "Seeds": "7",
-  "Peers": "6",
-  "Seed_Date": "25-04-2024 10:19:07 (59 минут назад)",
-  "Add_Date": "10-04-2024 23:24:09  (14 дня назад)",
-  "Size": "3.39 GB (3638136322 Bytes)",
+  "Seeds": "5",
+  "Peers": "2",
+  "Seed_Date": "19-07-2024 8:19:08 (49 минут назад)",
+  "Add_Date": "22-05-2024 17:51:28  (2 месяца назад)",
+  "Size": "5.92 GB (6360685830 Bytes)",
   "Files": [
     {
       "Name": "The.Rookie.S06.400p.Kerob/The.Rookie.S06E01.400p.Kerob.avi",
@@ -402,12 +493,30 @@ GET
     {
       "Name": "The.Rookie.S06.400p.Kerob/The.Rookie.S06E06.400p.Kerob.avi",
       "Size": "531.88 MB"
+    },
+    {
+      "Name": "The.Rookie.S06.400p.Kerob/The.Rookie.S06E07.400p.Kerob.avi",
+      "Size": "931.94 MB"
+    },
+    {
+      "Name": "The.Rookie.S06.400p.Kerob/The.Rookie.S06E08.400p.Kerob.avi",
+      "Size": "506.55 MB"
+    },
+    {
+      "Name": "The.Rookie.S06.400p.Kerob/The.Rookie.S06E09.400p.Kerob.avi",
+      "Size": "523.90 MB"
+    },
+    {
+      "Name": "The.Rookie.S06.400p.Kerob/The.Rookie.S06E10.400p.Kerob.avi",
+      "Size": "634.04 MB"
     }
   ]
 }
 ```
 
 #### NoNameClub
+
+- Search by title:
 
 ▶️ `curl -s http://127.0.0.1:8443/api/nonameclub/the+rookie+2018`
 
@@ -421,8 +530,8 @@ GET
     "Size": "51.2 GB",
     "Comments": "6",
     "Type": "Зарубежные сериалы",
-    "Seed": "1",
-    "Peer": "0",
+    "Seeds": "1",
+    "Peers": "0",
     "Date": "22.04.2019 12:09"
   },
   {
@@ -433,8 +542,8 @@ GET
     "Size": "52.7 GB",
     "Comments": "6",
     "Type": "Зарубежные сериалы",
-    "Seed": "3",
-    "Peer": "1",
+    "Seeds": "3",
+    "Peers": "0",
     "Date": "20.04.2019 03:30"
   },
   {
@@ -445,8 +554,8 @@ GET
     "Size": "10.5 GB",
     "Comments": "31",
     "Type": "Зарубежные сериалы",
-    "Seed": "7",
-    "Peer": "2",
+    "Seeds": "6",
+    "Peers": "2",
     "Date": "19.04.2019 01:55"
   },
   {
@@ -457,8 +566,8 @@ GET
     "Size": "10.2 GB",
     "Comments": "6",
     "Type": "Архив Сериалов и Архив Старого многосерийного кино до 90-х",
-    "Seed": "0",
-    "Peer": "1",
+    "Seeds": "0",
+    "Peers": "1",
     "Date": "22.12.2018 07:00"
   }
 ]
@@ -471,14 +580,16 @@ GET
 ```json
 {
   "Name": "Новичок / The Rookie (2018) WEB-DL [H.264/1080p-LQ] (сезон 1, серии 1-20 из 20) TVShows",
+  "Url": "https://nnmclub.to/forum/viewtopic.php?t=1259608",
   "Hash": "C4E5F91AB1F8BBDF79B51C6E6167CFC806E2AA2B",
+  "Magnet": "magnet:?xt=urn:btih:C4E5F91AB1F8BBDF79B51C6E6167CFC806E2AA2B&tr=http%3A%2F%2Fretracker.local%2Fannounce&tr=http%3A%2F%2Fbt01.nnm-club.info%3A2710%2Fannounce&tr=http%3A%2F%2Fbt02.nnm-club.info%3A2710%2Fannounce&tr=http%3A%2F%2Fbt01.nnm-club.cc%3A2710%2Fannounce&tr=http%3A%2F%2Fbt02.nnm-club.cc%3A2710%2Fannounce",
   "Torrent": "https://nnmclub.to/forum/download.php?id=1018672",
   "IMDb_link": "https://www.imdb.com/title/tt7587890/?ref_=plg_rt_1",
   "Kinopoisk_link": "https://www.kinopoisk.ru/film/1142153/",
   "IMDb_id": "75878901",
   "Kinopoisk_id": "1142153",
   "Release": "США / eOne Television, Perfectmon Pictures, ABC Studios",
-  "Type": "драма, криминал",
+  "Type": "драма",
   "Directer": "Грег Биман, Адам Дэвидсон, Тоа Фрейзер",
   "Actors": "Нэйтан Филлион, Алисса Диас, Титус Макин мл., Эрик Винтер, Ричард Т. Джонс, Мелисса О’Нил, Мерседес Масон, Эфтон Уильямсон, Марсей Монро, Дэвид ДеСантос и др.",
   "Description": "Начинать с чистого листа всегда нелегко, особенно для уроженца маленького городка Джона Нолана, который после инцидента, перевернувшего его жизнь, решил воплотить в жизнь давнюю мечту и присоединиться к полиции Лос-Анджелеса. Возрастного новичка встречают с понятным скептицизмом, однако жизненный опыт, упорство и чувство юмора дают Джону преимущество",
@@ -487,8 +598,8 @@ GET
   "Video": "AVC/H.264, 1920x1080 (16:9), ~7024 kbps",
   "Audio": "Многоголосый закадровый, любительский (TVShows)",
   "Registration": "22 Апр 2019 12:09:12",
-  "Rating": "4.7",
-  "Votes": "56",
+  "Rating": "4.6",
+  "Votes": "59",
   "Size": "51.2 GB",
   "Files": [
     {
@@ -579,26 +690,65 @@ GET
 }
 ```
 
-<!--
 #### FastsTorrent
 
-▶️ `Invoke-RestMethod "http://127.0.0.1:8443/api/faststorrent/новичок/0"`
+▶️ `curl -s "http://127.0.0.1:8443/api/faststorrent/новичок"`
 
-```PowerShell
-Name                                                                Size      Torrent
-----                                                                ----      -------
-Новичок (2023) WEB-DLRip                                            1,37 ГБ   http://fasts-torrent.net/download/444562/torrent/-2023-web-dlrip/
-Новичок (2023) WEB-DLRip 1080p                                      4,31 ГБ   http://fasts-torrent.net/download/444563/torrent/-2023-web-dlrip-1080p/
-Новичок: Федералы (сезон 1, серия 1-22 из 22) (2022) WEBRip | RuDub 11,39 ГБ  http://fasts-torrent.net/download/433754/torrent/-1-1-22-22-2022-webrip-rudub/
-Новичок (3 сезон: 1-11 серии из 20) (2021) WEBRip | LakeFilms       4.31 Gb   http://fasts-torrent.net/download/397471/torrent/-3-1-11-20-2021-webrip-lakefilms/
-Новичок (3 сезон: 1-11 серии из 20) (2021) WEBRip 720p | LakeFilms  8.58 Gb   http://fasts-torrent.net/download/397470/torrent/-3-1-11-20-2021-webrip-720p-lakefilms/
-Новичок (3 сезон: 1-11 серии из 20) (2021) WEBRip 1080p | LakeFilms 14.06 Gb  http://fasts-torrent.net/download/397469/torrent/-3-1-11-20-2021-webrip-1080p-lakefilms/
-Новичок (3 сезон: 1-3 серии из 20)  (2020)  WEB-DLRip | LostFilm    1.8 Gb    http://fasts-torrent.net/download/390632/torrent/-3-1-3-20-2020-web-dlrip-lostfilm/
-Новичок (3 сезон: 1 серии из 20)  (2020)  WEB-DL 720p | LostFilm    1.67 Gb   http://fasts-torrent.net/download/389588/torrent/-3-1-20-2020-web-dl-720p-lostfilm/
-Новичок (3 сезон: 1 серии из 20) (2021) WEBRip 1080p | Ultradox     1.53 Gb   http://fasts-torrent.net/download/389406/torrent/-3-1-20-2021-webrip-1080p-ultradox/
-Новичок (3 сезон: 1 серии из 20) (2021) WEBRip 720p | Ultradox      982.68 Mb http://fasts-torrent.net/download/389405/torrent/-3-1-20-2021-webrip-720p-ultradox/
+```json
+[
+  {
+    "Name": "Новичок (2024) TS",
+    "Size": "1,37 ГБ",
+    "Torrent": "http://fasts-torrent.net/download/455970/torrent/-2024-ts/"
+  },
+  {
+    "Name": "Новичок (2024) TS 1080p",
+    "Size": "3,36 ГБ",
+    "Torrent": "http://fasts-torrent.net/download/455971/torrent/-2024-ts-1080p/"
+  },
+  {
+    "Name": "Новичок (2023) WEB-DLRip",
+    "Size": "1,37 ГБ",
+    "Torrent": "http://fasts-torrent.net/download/444562/torrent/-2023-web-dlrip/"
+  },
+  {
+    "Name": "Новичок (2023) WEB-DLRip 1080p",
+    "Size": "4,31 ГБ",
+    "Torrent": "http://fasts-torrent.net/download/444563/torrent/-2023-web-dlrip-1080p/"
+  },
+  {
+    "Name": "Новичок: Федералы (сезон 1, серия 1-22 из 22) (2022) WEBRip | RuDub",
+    "Size": "11,39 ГБ",
+    "Torrent": "http://fasts-torrent.net/download/433754/torrent/-1-1-22-22-2022-webrip-rudub/"
+  },
+  {
+    "Name": "Новичок (3 сезон: 1-11 серии из 20) (2021) WEBRip | LakeFilms",
+    "Size": "4.31 Gb",
+    "Torrent": "http://fasts-torrent.net/download/397471/torrent/-3-1-11-20-2021-webrip-lakefilms/"
+  },
+  {
+    "Name": "Новичок (3 сезон: 1-11 серии из 20) (2021) WEBRip 720p | LakeFilms",
+    "Size": "8.58 Gb",
+    "Torrent": "http://fasts-torrent.net/download/397470/torrent/-3-1-11-20-2021-webrip-720p-lakefilms/"
+  },
+  {
+    "Name": "Новичок (3 сезон: 1-11 серии из 20) (2021) WEBRip 1080p | LakeFilms",
+    "Size": "14.06 Gb",
+    "Torrent": "http://fasts-torrent.net/download/397469/torrent/-3-1-11-20-2021-webrip-1080p-lakefilms/"
+  },
+  {
+    "Name": "Новичок (3 сезон: 1-3 серии из 20)  (2020)  WEB-DLRip | LostFilm",
+    "Size": "1.8 Gb",
+    "Torrent": "http://fasts-torrent.net/download/390632/torrent/-3-1-3-20-2020-web-dlrip-lostfilm/"
+  },
+  {
+    "Name": "Новичок (3 сезон: 1 серии из 20)  (2020)  WEB-DL 720p | LostFilm",
+    "Size": "1.67 Gb",
+    "Torrent": "http://fasts-torrent.net/download/389588/torrent/-3-1-20-2020-web-dl-720p-lostfilm/"
+  }
+]
+
 ```
--->
 
 ### Save torrent file
 
