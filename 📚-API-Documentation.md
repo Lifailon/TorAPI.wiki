@@ -1,5 +1,3 @@
-# 📚 API Documentation
-
 - [Endpoint format](#endpoint-format)
 - [Parameters](#parameters)
 - [Requests and responses](#requests-and-responses)
