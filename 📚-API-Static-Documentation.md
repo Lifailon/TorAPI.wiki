@@ -730,9 +730,9 @@ Get a list of available providers:
 ]
 ```
 
-### Tests
+### Tests endpoints
 
-Example build from GitHub Actions:
+Example of building a Docker container via GitHub Actions:
 
 ```shell
 - Checking the availability of data on the server:
